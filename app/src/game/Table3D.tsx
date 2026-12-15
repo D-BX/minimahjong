@@ -17,6 +17,7 @@ interface Props {
   textures: Map<TileKind, THREE.Texture>;
   selected: number | null;
   hovered: number | null;
+  hints: boolean;
   onHover: (id: number | null) => void;
   onPick: (id: number) => void;
 }
@@ -45,10 +46,10 @@ export function Table3D(props: Props) {
   );
 }
 
-function Tiles({ game, viewer, ownSeat, textures, selected, hovered, onHover, onPick }: Props) {
+function Tiles({ game, viewer, ownSeat, textures, selected, hovered, hints, onHover, onPick }: Props) {
   const placements = useMemo(
-    () => layoutTable(game, viewer, ownSeat, selected, hovered),
-    [game, viewer, ownSeat, selected, hovered],
+    () => layoutTable(game, viewer, ownSeat, selected, hovered, hints),
+    [game, viewer, ownSeat, selected, hovered, hints],
   );
   return (
     <>

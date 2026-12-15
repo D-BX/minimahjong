@@ -18,6 +18,7 @@ export function GameScreen({ view, send, onLeave }: Props) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [muted, setMutedState] = useState(isMuted());
   const [help, setHelp] = useState(false);
+  const [hints, setHints] = useState(loadHints);
   const viewer = view.you ?? 0;
 
   useEffect(() => {
@@ -67,6 +68,7 @@ export function GameScreen({ view, send, onLeave }: Props) {
           textures={art.textures}
           selected={selected}
           hovered={hovered}
+          hints={hints}
           onHover={setHovered}
           onPick={onPick}
         />
@@ -88,6 +90,17 @@ export function GameScreen({ view, send, onLeave }: Props) {
               </div>
             </div>
             <div className="topbar-actions">
+              <button
+                className={`icon-btn${hints ? " on" : ""}`}
+                title={hints ? "Hints on: hover a tile to see how many are showing" : "Turn on hints"}
+                aria-pressed={hints}
+                onClick={() => {
+                  setHints(!hints);
+                  saveHints(!hints);
+                }}
+              >
+                <BulbIcon />
+              </button>
               <button className="icon-btn" title="What do these words mean?" onClick={() => setHelp(true)}>
                 ?
               </button>
@@ -109,7 +122,7 @@ export function GameScreen({ view, send, onLeave }: Props) {
           <div className="rotate-hint">Turn your phone sideways for a bigger table</div>
           <SeatPlates view={view} viewer={viewer} />
           <Callout game={g} viewer={viewer} />
-          <SeenChip view={view} focus={hovered ?? selected} />
+          {hints && <SeenChip view={view} focus={hovered ?? selected} />}
           <ActionBar view={view} send={send} selected={selected} />
           {takeable.length > 0 && (
             <div className="spectator panel">
@@ -148,6 +161,30 @@ function SpeakerIcon({ muted }: { muted: boolean }) {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
       <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
       {muted ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />}
+    </svg>
+  );
+}
+
+function loadHints() {
+  try {
+    return localStorage.getItem("mm-hints") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function saveHints(on: boolean) {
+  try {
+    localStorage.setItem("mm-hints", on ? "1" : "0");
+  } catch {
+    /* private mode */
+  }
+}
+
+function BulbIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />
     </svg>
   );
 }

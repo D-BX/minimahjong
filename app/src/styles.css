@@ -1327,3 +1327,8 @@ input::placeholder {
     font-size: 3.4rem;
   }
 }
+
+.icon-btn.on {
+  background: #f4c96b;
+  box-shadow: 0 3px 0 #8a6017, 0 0 16px rgba(244, 201, 107, 0.55);
+}

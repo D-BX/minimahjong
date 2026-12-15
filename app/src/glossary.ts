@@ -69,7 +69,7 @@ export const TERMS: { title: string; items: Term[] }[] = [
     title: "The goal",
     items: [
       { term: "Winning hand", zh: "食糊", desc: "4 sets + 1 pair (14 tiles). Shout it, and it's yours. In Cantonese, 食糊 sik wu means \"eat the hand\"." },
-      { term: "Chow", zh: "上 / 吃", desc: "A run of three in one suit, like 3-4-5 of Dots. You can only claim a discard for a chow from the player on your left." },
+      { term: "Chow", zh: "上 / 吃", desc: "A run of three in one suit, like 3-4-5 of Barrels. You can only claim a discard for a chow from the player on your left." },
       { term: "Pung", zh: "碰", desc: "Three of a kind. You can claim it from anyone's discard." },
       { term: "Kong", zh: "槓", desc: "Four of a kind. You get a bonus replacement tile from the back of the wall." },
       { term: "Pair", zh: "眼", literally: "eyes", desc: "Two identical tiles. Every normal hand needs exactly one." },
@@ -96,9 +96,9 @@ export const TERMS: { title: string; items: Term[] }[] = [
   {
     title: "Tiles",
     items: [
-      { term: "Characters", zh: "萬", desc: "Red Chinese numerals over the 萬 (ten-thousand) symbol." },
-      { term: "Dots", zh: "筒", desc: "Circles, 1 to 9." },
-      { term: "Bamboo", zh: "索", desc: "Sticks, 1 to 9. The 1 is a bird." },
+      { term: "Numbers", zh: "萬", desc: "A Chinese numeral (一 to 九) in black over a red 萬 (ten-thousand)." },
+      { term: "Barrels", zh: "筒", desc: "Round barrels (seen from the end), 1 to 9." },
+      { term: "Sticks", zh: "索", desc: "Bundles of sticks, 1 to 9. The 1 is a bird." },
       { term: "Winds & dragons", zh: "字", desc: "Honor tiles: 東南西北 winds, and 中 red, 發 green, white (blue frame) dragons. No runs, only pungs and pairs." },
       { term: "Flowers & seasons", zh: "花", desc: "Bonus tiles. They're set aside automatically and you get a replacement tile. They add faan at the end." },
     ],

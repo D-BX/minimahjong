@@ -1,5 +1,5 @@
 // Tile kinds:
-//   m1-m9 characters, p1-p9 dots, s1-s9 bamboo
+//   m1-m9 numbers, p1-p9 barrels, s1-s9 sticks
 //   we/ws/ww/wn winds, dr/dg/dw dragons
 //   f1-f4 flowers, x1-x4 seasons (bonus tiles, never part of a hand)
 export type Suit = "m" | "p" | "s";
@@ -95,7 +95,7 @@ const NAMES: Record<string, string> = {
   f1: "Plum", f2: "Orchid", f3: "Chrysanthemum", f4: "Bamboo",
   x1: "Spring", x2: "Summer", x3: "Autumn", x4: "Winter",
 };
-const SUIT_NAMES: Record<Suit, string> = { m: "Characters", p: "Dots", s: "Bamboo" };
+const SUIT_NAMES: Record<Suit, string> = { m: "Numbers", p: "Barrels", s: "Sticks" };
 
 export function tileName(k: TileKind): string {
   if (isSuited(k)) return `${k[1]} ${SUIT_NAMES[k[0] as Suit]}`;

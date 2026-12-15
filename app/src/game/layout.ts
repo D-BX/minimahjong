@@ -76,12 +76,14 @@ export function layoutTable(
   ownSeat: number | null,
   selected: number | null,
   hovered: number | null,
+  hints: boolean,
 ): Placement[] {
   const out: Placement[] = [];
   const ended = g.phase === "ended";
   const ownHand = ownSeat !== null ? (g.players[ownSeat].hand ?? []) : [];
   const focusId = hovered ?? selected;
-  const focusKind = ownHand.find((t) => t.id === focusId)?.k ?? null;
+  // with hints on, copies of the tile you're looking at light up around the table
+  const focusKind = hints ? (ownHand.find((t) => t.id === focusId)?.k ?? null) : null;
 
   // Where the latest draw came out of the wall
   const drawSlot =
