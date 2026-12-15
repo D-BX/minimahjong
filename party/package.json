@@ -1,0 +1,16 @@
+{
+  "name": "party",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "partykit dev",
+    "deploy": "partykit deploy",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mm/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "partykit": "^0.0.115"
+  }
+}

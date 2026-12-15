@@ -1,0 +1,7 @@
+packages:
+  - shared
+  - party
+  - app
+allowBuilds:
+  esbuild: true
+  workerd: true

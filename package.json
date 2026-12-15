@@ -1,0 +1,16 @@
+{
+  "name": "minimahjong",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n party,app -c magenta,cyan \"pnpm --filter party dev\" \"pnpm --filter app dev\"",
+    "build": "pnpm --filter app build",
+    "test": "pnpm --filter @mm/shared test",
+    "typecheck": "pnpm -r typecheck",
+    "deploy:party": "pnpm --filter party deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2"
+  }
+}
