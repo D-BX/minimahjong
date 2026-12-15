@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mini-mahjong",
+  "main": "src/server.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // the "Main" binding is served at /parties/main/:room, which partysocket uses by default
+  "durable_objects": {
+    "bindings": [{ "name": "Main", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "dev": { "port": 1999 }
+}

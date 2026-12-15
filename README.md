@@ -5,7 +5,7 @@ Hong Kong–style mahjong on a 3D table. Create a room, send the invite link, an
 
 ```
 shared/   game engine: tiles, win detection, faan scoring, bot AI, network protocol (pure TS, unit tested)
-party/    PartyKit server: one authoritative room per game, runs the engine, bots and timers
+party/    PartyServer on Cloudflare Workers: one authoritative room (Durable Object) per game, runs the engine, bots and timers
 app/      Vite + React + three.js (react-three-fiber) frontend
 ```
 
@@ -15,7 +15,7 @@ The server deals and keeps every hand; each player is only ever sent their own t
 
 ```sh
 pnpm install
-pnpm dev        # PartyKit on :1999 + Vite on :5173
+pnpm dev        # game server (wrangler) on :1999 + Vite on :5173
 pnpm test       # engine tests, incl. ~100 all-bot hands
 ```
 
@@ -23,20 +23,20 @@ Open http://localhost:5173, create a room, and open the invite link in another t
 
 ## Deploy
 
-**1. Game server (PartyKit, free):**
+**1. Game server (Cloudflare Workers, free plan is enough):**
 
 ```sh
 cd party
-npx partykit login      # one-time, signs in with GitHub
-npx partykit deploy
+npx wrangler login      # one-time, opens a browser to sign in to Cloudflare
+npx wrangler deploy
 ```
 
-It prints a host like `mini-mahjong.<your-github-name>.partykit.dev`.
+It prints a host like `mini-mahjong.<your-subdomain>.workers.dev`.
 
 **2. Website (Vercel):**
 
 1. Import this repo in Vercel and set **Root Directory** to `app` (framework: Vite).
-2. Add an environment variable `VITE_PARTYKIT_HOST` = the PartyKit host from step 1 (no `https://`).
+2. Add an environment variable `VITE_PARTYKIT_HOST` = the Workers host from step 1 (no `https://`).
 3. Deploy, then optionally add a custom domain such as `mahjong.yoursite.com` under Settings → Domains.
 
 ## Rules in this version

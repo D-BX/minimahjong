@@ -1,4 +1,4 @@
-import type * as Party from "partykit/server";
+import { routePartykitRequest, Server, type Connection } from "partyserver";
 import {
   apply,
   botAction,
@@ -25,7 +25,10 @@ const NEXT_HAND_TIMEOUT = 30_000;
 const BOT_TURN_DELAY = 900;
 const BOT_CLAIM_DELAY = 500;
 
-export default class Room implements Party.Server {
+type Env = { Main: DurableObjectNamespace<Room> };
+
+// Not hibernating: game state and turn timers live in memory while anyone is connected.
+export class Room extends Server<Env> {
   seats: (Seat | null)[] = [null, null, null, null];
   hostToken: string | null = null;
   minFaan = 3;
@@ -38,14 +41,13 @@ export default class Room implements Party.Server {
   deadline: number | null = null;
   deadlineKey = "";
 
-  constructor(readonly room: Party.Room) {}
-
-  onClose(conn: Party.Connection) {
+  onClose(conn: Connection) {
     this.tokens.delete(conn.id);
     this.update();
   }
 
-  onMessage(raw: string, sender: Party.Connection) {
+  onMessage(sender: Connection, raw: string | ArrayBuffer | ArrayBufferView) {
+    if (typeof raw !== "string") return;
     let msg: ClientMsg;
     try {
       msg = JSON.parse(raw);
@@ -215,7 +217,7 @@ export default class Room implements Party.Server {
   }
 
   broadcast() {
-    for (const conn of this.room.getConnections()) {
+    for (const conn of this.getConnections()) {
       const token = this.tokens.get(conn.id);
       if (token) this.send(conn, { t: "state", view: this.view(token) });
     }
@@ -224,7 +226,7 @@ export default class Room implements Party.Server {
   view(token: string): RoomView {
     const you = this.seatOf(token);
     return {
-      code: this.room.id,
+      code: this.name,
       you,
       host: this.isHost(token),
       seats: this.seats.map((s) =>
@@ -238,7 +240,13 @@ export default class Room implements Party.Server {
     };
   }
 
-  send(conn: Party.Connection, msg: ServerMsg) {
+  send(conn: Connection, msg: ServerMsg) {
     conn.send(JSON.stringify(msg));
   }
 }
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    return (await routePartykitRequest(request, env)) || new Response("Not Found", { status: 404 });
+  },
+} satisfies ExportedHandler<Env>;
