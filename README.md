@@ -3,6 +3,8 @@ playing online mahjong with ma friends
 
 Hong Kong–style mahjong on a 3D table. Create a room, send the invite link, and bots fill any empty seats.
 
+**Play it at [dayobamgbelu.com](https://dayobamgbelu.com).**
+
 ```
 shared/   game engine: tiles, win detection, faan scoring, bot AI, network protocol (pure TS, unit tested)
 party/    PartyServer on Cloudflare Workers: one authoritative room (Durable Object) per game, runs the engine, bots and timers
